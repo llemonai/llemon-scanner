@@ -68,6 +68,7 @@
     <nav>
       <a class="opt" href="scanner.html">Wi-Fi Scanner</a>
       <a class="opt" href="reader.html">PDF Annotator</a>
+      <a class="opt" href="bare-acts.html">Bare Acts</a>
       <a class="opt" href="organizer.html">PDF Shrinker</a>
       <a class="opt" href="image-editor.html">Photo Editor</a>
       <a class="opt" href="#videos">Videos</a>
@@ -80,7 +81,7 @@
   <div class="wrap">
     <p class="eyebrow"><b>Free</b> &middot; Windows, macOS and Android &middot; no signup</p>
     <h1>Simple tools.<br/><span class="accent">Seriously useful.</span></h1>
-    <p class="lead">We build features that are 100% useful, not 100 features of which you use 1%. Each llemonai app does one job well: a Wi-Fi scanner, a PDF annotator, a PDF shrinker and a photo editor.</p>
+    <p class="lead">We build features that are 100% useful, not 100 features of which you use 1%. Each llemonai app does one job well: a Wi-Fi scanner, a PDF annotator, a bare acts library, a PDF shrinker and a photo editor.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#products">See the apps</a>
       <a class="btn btn-plain" href="#vault">Coming soon: Insurance Vault</a>
@@ -107,7 +108,23 @@
       <figure><div class="frame"><picture><source srcset="screenshots/reader-whiteboard.webp" type="image/webp" /><img src="screenshots/reader-whiteboard.png" width="1800" height="1125" alt="llemonAI PDF Annotator with page thumbnails, a highlighted witness statement and a whiteboard of passages linked to their pages" /></picture></div></figure>
     </div>
 
-    <div class="feature flip" id="organizer">
+    <div class="feature flip" id="bareacts">
+      <div class="text">
+        <p class="kicker">Law &middot; bare acts</p>
+        <h3><a href="bare-acts.html">llemonAI Bare Acts</a></h3>
+        <p>Every central act on India Code, the Constitution and the acts of every state, opened as the official PDF. Highlight it, write on it and keep notes on each act, and open it again with no internet. Not a government app: the acts are India Code's own files, unchanged.</p>
+        <ul class="ticks">
+          <li>Central and state acts, including the repealed IPC, CrPC and Evidence Act</li>
+          <li>Your marks are kept with each act; Export makes a copy to send</li>
+          <li>A weekly check brings in newer texts</li>
+        </ul>
+        <p class="small">Version 1.0.1 &middot; Windows, macOS, Android &middot; for advocates and law students</p>
+        <div class="cta-row"><a class="btn btn-primary" href="bare-acts.html#download">Download</a><a class="btn btn-plain" href="bare-acts.html">Details</a></div>
+      </div>
+      <figure><div class="frame"><img src="screenshots/bare-acts-open.png" width="1920" height="975" loading="lazy" alt="llemonAI Bare Acts with the list of central acts and the Specific Relief Act open, with highlights and a note" /></div></figure>
+    </div>
+
+    <div class="feature" id="organizer">
       <div class="text">
         <p class="kicker">Documents &middot; PDF shrinker</p>
         <h3><a href="organizer.html">llemonAI PDF Shrinker</a></h3>
@@ -123,7 +140,7 @@
       <figure><div class="frame"><picture><source srcset="screenshots/organizer-resolution.webp" type="image/webp" /><img src="screenshots/organizer-resolution.png" width="1800" height="1125" loading="lazy" alt="PDF Shrinker changing the resolution of three selected photo pages, showing a 3.50 MB page becoming about 42 KB" /></picture></div></figure>
     </div>
 
-    <div class="feature" id="imageeditor">
+    <div class="feature flip" id="imageeditor">
       <div class="text">
         <p class="kicker">Photos &middot; on-device AI</p>
         <h3><a href="image-editor.html">llemonAI Photo Editor</a></h3>
@@ -139,7 +156,7 @@
       <figure><div class="frame"><picture><source srcset="screenshots/image-editor-scenery.webp" type="image/webp" /><img src="screenshots/image-editor-scenery.png" width="1800" height="1125" loading="lazy" alt="Photo Editor placing a portrait on a new scenery background, with background and touch-up controls" /></picture></div></figure>
     </div>
 
-    <div class="feature flip" id="tech">
+    <div class="feature" id="tech">
       <div class="text">
         <p class="kicker">Tech &middot; network diagnostics</p>
         <h3><a href="scanner.html">llemonAI Wi-Fi Scanner</a></h3>
@@ -215,7 +232,7 @@
 <footer>
   <div class="wrap">
     <div>&copy; <span id="year"></span> llemonai.in &middot; Simple, not complex. Powerful and useful.</div>
-    <div><a href="reader.html">PDF Annotator</a> &middot; <a href="organizer.html">PDF Shrinker</a> &middot; <a href="image-editor.html">Photo Editor</a> &middot; <a href="scanner.html">Wi-Fi Scanner</a></div>
+    <div><a href="reader.html">PDF Annotator</a> &middot; <a href="bare-acts.html">Bare Acts</a> &middot; <a href="organizer.html">PDF Shrinker</a> &middot; <a href="image-editor.html">Photo Editor</a> &middot; <a href="scanner.html">Wi-Fi Scanner</a></div>
     <div><a href="https://www.youtube.com/@llemon-c1x">YouTube</a> &middot; <a href="mailto:llemonai.us@gmail.com">llemonai.us@gmail.com</a></div>
     <img src="https://hits.sh/llemonai.in.svg?label=page%20views&color=5b9bff&labelColor=2c2a26" alt="Page view count" style="height:20px;" />
   </div>
@@ -223,336 +240,6 @@
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
-<button id="chat-toggle" aria-label="Open help chat" title="Questions? Chat with our help bot">
-  &#128172;
-  <span class="chat-badge" id="chat-badge">1</span>
-</button>
-<div id="chat-panel" role="dialog" aria-label="Help chat">
-  <div id="chat-header">
-    <span class="chat-avatar">&#129302;</span>
-    <div class="chat-title-block">
-      <div>llemonai Help Bot</div>
-      <div class="chat-status"><span class="dot"></span> AI-powered &middot; ask about any llemonai product</div>
-    </div>
-    <button id="chat-close" aria-label="Close chat">&times;</button>
-  </div>
-  <div id="chat-body"></div>
-  <button id="chat-more-toggle" type="button">Suggested questions &#9662;</button>
-  <div id="chat-quick-replies"></div>
-  <div id="chat-report-pill">
-    <span>&#128196;</span>
-    <span class="name" id="chat-report-name"></span>
-    <button id="chat-report-remove" aria-label="Remove attached report" title="Remove">&times;</button>
-  </div>
-  <div id="chat-input-row">
-    <input type="file" id="chat-file-input" accept="application/pdf" style="display:none;" />
-    <button id="chat-attach" aria-label="Attach your PDF report" title="Attach your PDF report">&#128206;</button>
-    <input id="chat-input" type="text" placeholder="Type a question&hellip;" maxlength="500" autocomplete="off" />
-    <button id="chat-send" aria-label="Send">&#10148;</button>
-  </div>
-</div>
-
-<script>
-(function () {
-  var faq = [
-    {
-      q: "What is llemonAI Wi-Fi Scanner?",
-      a: "A free Wi-Fi scanning and diagnostics tool for Windows, macOS and Android. It scans nearby networks, decodes raw beacon frames, tracks signal history and channel usage, and can export a field-ready PDF report, built for IT engineers and field technicians. See the <a href=\"scanner.html\">Scanner page</a> for details and downloads."
-    },
-    {
-      q: "What is llemonAI PDF Annotator?",
-      a: "A free PDF reader, annotator and presentation tool for Windows, macOS and Android (new, v2.0.4). Highlight and underline text, write with a pen, type or paste text and pictures onto pages, add sticky notes and bookmarks, search words or sentences, add/delete/reorder/hide pages, merge PDF and Word files, and collect passages on a whiteboard. On Windows and Mac, Presentation mode shows a projector or video call only the PDF page. Windows is a single portable .exe (~14 MB), Mac a ~2 MB .dmg for Apple Silicon and Intel, Android a ~2.5 MB .apk. See the <a href=\"reader.html\">Reader page</a> for screenshots and downloads."
-    },
-    {
-      q: "What is llemonAI PDF Shrinker?",
-      a: "A free PDF organizer for Windows, macOS and Android (new, v1.5.1). Its main feature is page-by-page resolution: shrink only the photos and scans that make a PDF too big, and keep text pages sharp. A 15 MB report can drop to under 200 KB. It also reorders, rotates, adds and deletes pages, combines PDF, Word (.docx, .doc) and text files, adds or deletes page numbers, and prints. See the <a href=\"organizer.html\">llemonAI PDF Shrinker page</a> for screenshots and downloads."
-    },
-    {
-      q: "What is llemonAI Photo Editor?",
-      a: "A free photo editor for Windows, macOS and Android (new, v1.0.0) with four key features: Indian passport photos (35&times;45 mm, print sheets or a 630&times;810 file under 250 KB for online forms), background removal with on-device AI (white, any colour, blur or any scenery), change or reduce the resolution and file size of photos (DPI, pixels, cm or inches, or a maximum KB), and collages from 6&times;4 inch to A4. It also beautifies faces and adds text in Indian scripts. Photos never leave your device. See the <a href=\"image-editor.html\">Photo Editor page</a> for screenshots and downloads."
-    },
-    {
-      q: "How do I make a passport size photo?",
-      a: "Use the free <a href=\"image-editor.html\">llemonAI Photo Editor</a>: open its <b>Passport</b> tab and choose a photo. India passport 35&times;45 mm is the default; the face is found, the background turned white and the head sized automatically. Save a 300 DPI photo, a 630&times;810 file under 250 KB for Passport Seva, or print 8 copies on 6&times;4 inch paper."
-    },
-    {
-      q: "Can llemonAI PDF Annotator merge Word files into a PDF?",
-      a: "Yes. <b>Append</b> adds PDF and Word (.docx) files to the end of the open document, several at once, and <b>Delete file</b> removes any of them later. Word text stays searchable. Old Word 97&ndash;2003 .doc files need to be re-saved as .docx first."
-    },
-    {
-      q: "What is LlemonAI Insurance Vault?",
-      a: "A llemonai product that's coming soon (in development, not yet public): a web app that finds the insurance your bank already gave you (savings/salary/current/Jan Dhan accounts, debit/credit/prepaid cards), plus policies bought directly and employer group policies, in one place, with lapse warnings and a printable family claim sheet. Email <a href=\"mailto:llemonai.us@gmail.com?subject=Insurance%20Vault%20early%20access\">llemonai.us@gmail.com</a> for early access."
-    },
-    {
-      q: "Which download do I need: Windows 32-bit, 64-bit, or Android?",
-      a: "For llemonAI Wi-Fi Scanner, llemonAI PDF Annotator, llemonAI PDF Shrinker and llemonAI Photo Editor: on Windows, use the 64-bit build unless you specifically know you're on a 32-bit install. Almost every PC made since 2010 is 64-bit. llemonAI PDF Annotator also has one Mac download for Apple Silicon and Intel. On Android, there's a single .apk that works on any Android 8.0+ device. Downloads: <a href=\"scanner.html#download\">llemonAI Wi-Fi Scanner</a> &middot; <a href=\"reader.html#download\">llemonAI PDF Annotator</a> &middot; <a href=\"organizer.html#download\">PDF Shrinker</a> &middot; <a href=\"image-editor.html#download\">Photo Editor</a>."
-    },
-    {
-      q: "What are the system requirements for llemonAI Wi-Fi Scanner?",
-      a: "Windows: Windows 10 (build 19041 / version 2004 or later) or Windows 11, either 64-bit or 32-bit. No installer, no admin rights, no separate .NET install needed. Android: Android 8.0 (API 26) or later, ~11MB sideloaded .apk."
-    },
-    {
-      q: "Is llemonAI Wi-Fi Scanner really free? Do I need to install anything?",
-      a: "Yes, it's free on every platform. On Windows there's nothing to install: download the single .exe and run it directly (even from a USB stick). On a Mac, drag the app from the .dmg to Applications (see <a href=\"scanner.html#mac-open\">Opening on a Mac</a> for the first launch). On Android, download the .apk and sideload it, no Play Store account needed."
-    },
-    {
-      q: "I see a Windows SmartScreen (or Android install) warning. Is it safe?",
-      a: "llemonAI Wi-Fi Scanner, llemonAI PDF Annotator, llemonAI PDF Shrinker and llemonAI Photo Editor: the Windows .exe files are signed with our own self-signed certificates and the APKs with our release key; the Mac apps have an ad-hoc signature (the Wi-Fi Scanner for Mac uses our own self-signed identity). None of them has a paid, publicly trusted CA signature or a Play Store listing yet, so Windows SmartScreen may show a warning, Android may warn about an \"unknown source\", and macOS blocks the first launch until you click <b>Open Anyway</b> in System Settings → Privacy &amp; Security (step-by-step on each app page under Opening on a Mac). All are expected. To confirm a file is genuine, compare its SHA256 checksum on the <a href=\"scanner.html#download\">Scanner</a> or <a href=\"reader.html#download\">Reader</a> download section. On Windows, run <span class=\"mono\">certutil -hashfile &lt;file&gt; SHA256</span>."
-    },
-    {
-      q: "What's the latest llemonAI Wi-Fi Scanner version, and what's new?",
-      a: "Version <b>16.1.2</b>, released 8 Nov 2026, tidies the list of what's new in each version; version 16.1.1 brought a new app icon in line with llemonAI PDF Annotator and llemonAI PDF Shrinker. Version 16.1.0 added the <b>Mac app</b> (Apple Silicon and Intel, macOS 12+) with every Windows feature and a measured SNR. If your copy has About → <b>Check for updates</b>, use it to update; the app has one version number on every platform. See the <a href=\"scanner.html#download\">Scanner page</a> for downloads."
-    },
-    {
-      q: "What's the Field Engineer Checklist?",
-      a: "A built-in, printable/exportable checklist for site visits, on Windows, Android and macOS: technician and customer details, device info, environmental conditions, RF checks, and throughput verification. See the <a href=\"scanner.html#checklist\">Field Engineer Checklist</a> section."
-    },
-    {
-      q: "My Wi-Fi throughput is low. What should I check?",
-      a: "Signal strength (RSSI) alone doesn't tell the whole story. Check: optimal channel selection (avoid overlapping/congested channels, use the Channel Usage view), AP and client positioning (distance, walls, obstructions), interference from other networks or non-Wi-Fi devices, number of connected clients (now shown directly when an AP advertises it), and uplink throughput separately from downlink, it's often the real bottleneck."
-    },
-    {
-      q: "How do I contact support?",
-      a: "Email <a href=\"mailto:llemonai.us@gmail.com\">llemonai.us@gmail.com</a> and we'll get back to you."
-    },
-    {
-      q: "Can I get advice based on my own scan report?",
-      a: "Yes. Click the paperclip icon below and attach the PDF report exported from llemonAI Wi-Fi Scanner on Windows, Android or macOS (Export to PDF in the app). Then ask things like \"how do I increase coverage?\" or \"how do I improve throughput?\" and I'll answer using the actual numbers from your report."
-    }
-  ];
-
-  var CHAT_API = 'https://llemonai-chat-worker.llemonai-us.workers.dev';
-  var MAX_REPORT_CHARS = 15000;
-
-  // pdf.js is only needed when a report is attached, so load it on first use
-  var pdfjsReady = null;
-  function loadPdfJs() {
-    if (!pdfjsReady) {
-      pdfjsReady = new Promise(function (resolve, reject) {
-        var s = document.createElement('script');
-        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-        s.onload = function () {
-          pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-          resolve(pdfjsLib);
-        };
-        s.onerror = function () { pdfjsReady = null; reject(new Error('pdf.js failed to load')); };
-        document.head.appendChild(s);
-      });
-    }
-    return pdfjsReady;
-  }
-
-  var toggle = document.getElementById('chat-toggle');
-  var badge = document.getElementById('chat-badge');
-  var panel = document.getElementById('chat-panel');
-  var closeBtn = document.getElementById('chat-close');
-  var body = document.getElementById('chat-body');
-  var replies = document.getElementById('chat-quick-replies');
-  var moreToggle = document.getElementById('chat-more-toggle');
-  var input = document.getElementById('chat-input');
-  var sendBtn = document.getElementById('chat-send');
-  var attachBtn = document.getElementById('chat-attach');
-  var fileInput = document.getElementById('chat-file-input');
-  var reportPill = document.getElementById('chat-report-pill');
-  var reportName = document.getElementById('chat-report-name');
-  var reportRemoveBtn = document.getElementById('chat-report-remove');
-  var greeted = false;
-  var reportContext = '';
-
-  function addMessage(text, who) {
-    var isBot = who.split(' ')[0] === 'bot';
-    var row = document.createElement('div');
-    row.className = 'chat-row ' + who;
-
-    var avatar = document.createElement('div');
-    avatar.className = 'chat-mini-avatar';
-    avatar.textContent = isBot ? '\u{1F916}' : '\u{1F9D1}';
-
-    var bubble = document.createElement('div');
-    bubble.className = 'chat-msg ' + who;
-    bubble.innerHTML = text;
-
-    row.appendChild(avatar);
-    row.appendChild(bubble);
-    body.appendChild(row);
-    body.scrollTop = body.scrollHeight;
-  }
-
-  function addTypingIndicator() {
-    var row = document.createElement('div');
-    row.className = 'chat-row bot';
-    row.id = 'chat-typing-row';
-
-    var avatar = document.createElement('div');
-    avatar.className = 'chat-mini-avatar';
-    avatar.textContent = '\u{1F916}';
-
-    var typing = document.createElement('div');
-    typing.className = 'chat-typing';
-    typing.innerHTML = '<span></span><span></span><span></span>';
-
-    row.appendChild(avatar);
-    row.appendChild(typing);
-    body.appendChild(row);
-    body.scrollTop = body.scrollHeight;
-    return row;
-  }
-
-  function collapseSuggestions() {
-    replies.classList.add('collapsed');
-    moreToggle.textContent = 'Suggested questions ▾';
-  }
-
-  function toggleSuggestions() {
-    var isCollapsed = replies.classList.toggle('collapsed');
-    moreToggle.textContent = isCollapsed ? 'Suggested questions ▾' : 'Hide suggestions ▴';
-  }
-
-  moreToggle.addEventListener('click', toggleSuggestions);
-
-  function askQuestion(item) {
-    addMessage(item.q, 'user');
-    collapseSuggestions();
-    var typingRow = addTypingIndicator();
-    setTimeout(function () {
-      typingRow.remove();
-      addMessage(item.a, 'bot');
-    }, 450 + Math.random() * 350);
-  }
-
-  function askAi(question) {
-    addMessage(question, 'user');
-    collapseSuggestions();
-    input.value = '';
-    sendBtn.disabled = true;
-    var typingRow = addTypingIndicator();
-
-    fetch(CHAT_API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: question, reportContext: reportContext })
-    })
-      .then(function (res) {
-        if (!res.ok) throw new Error('Request failed (' + res.status + ')');
-        return res.json();
-      })
-      .then(function (data) {
-        typingRow.remove();
-        if (data.error) throw new Error(data.error);
-        addMessage(data.reply, 'bot');
-      })
-      .catch(function () {
-        typingRow.remove();
-        addMessage("Sorry, I couldn't reach the AI assistant just now. Please try again, or email <a href=\"mailto:llemonai.us@gmail.com\">llemonai.us@gmail.com</a>.", 'bot error');
-      })
-      .finally(function () {
-        sendBtn.disabled = false;
-      });
-  }
-
-  function extractPdfText(file) {
-    return file.arrayBuffer().then(function (buf) {
-      return loadPdfJs().then(function (lib) { return lib.getDocument({ data: buf }).promise; });
-    }).then(function (pdf) {
-      var pageTexts = [];
-      var pagePromise = Promise.resolve();
-      for (var i = 1; i <= pdf.numPages; i++) {
-        (function (pageNum) {
-          pagePromise = pagePromise
-            .then(function () { return pdf.getPage(pageNum); })
-            .then(function (page) { return page.getTextContent(); })
-            .then(function (content) {
-              var text = content.items.map(function (it) { return it.str; }).join(' ');
-              pageTexts.push(text);
-            });
-        })(i);
-      }
-      return pagePromise.then(function () { return pageTexts.join('\n\n'); });
-    });
-  }
-
-  function handleFileAttach(file) {
-    if (!file || file.type !== 'application/pdf') {
-      addMessage('Please attach a PDF file (the report exported from llemonAI Wi-Fi Scanner).', 'bot error');
-      return;
-    }
-    if (file.size > 15 * 1024 * 1024) {
-      addMessage('That PDF is larger than 15 MB. Please attach a smaller report.', 'bot error');
-      return;
-    }
-
-    var typingRow = addTypingIndicator();
-    extractPdfText(file)
-      .then(function (text) {
-        typingRow.remove();
-        reportContext = text.slice(0, MAX_REPORT_CHARS);
-        reportName.textContent = file.name;
-        reportPill.classList.add('show');
-        addMessage('Got your report (<strong>' + file.name + '</strong>). Ask me things like "how do I increase coverage?" or "how do I improve throughput?" and I\'ll answer using its actual data. Note: the report text is sent to our AI assistant only to answer your questions. It isn\'t stored on our servers or used for anything else. Click the &times; above to remove it any time.', 'bot');
-      })
-      .catch(function () {
-        typingRow.remove();
-        addMessage("Sorry, I couldn't read that PDF. Make sure it's not password-protected and try again.", 'bot error');
-      });
-  }
-
-  attachBtn.addEventListener('click', function () { fileInput.click(); });
-  fileInput.addEventListener('change', function () {
-    if (fileInput.files && fileInput.files[0]) {
-      handleFileAttach(fileInput.files[0]);
-    }
-    fileInput.value = '';
-  });
-  reportRemoveBtn.addEventListener('click', function () {
-    reportContext = '';
-    reportPill.classList.remove('show');
-    addMessage('Report removed. Back to general questions about the app.', 'bot');
-  });
-
-  function showMenu() {
-    replies.innerHTML = '';
-    faq.forEach(function (item) {
-      var btn = document.createElement('button');
-      btn.className = 'chat-chip';
-      btn.textContent = item.q;
-      btn.onclick = function () { askQuestion(item); };
-      replies.appendChild(btn);
-    });
-    replies.classList.remove('collapsed');
-    moreToggle.textContent = 'Hide suggestions ▴';
-  }
-
-  function openChat() {
-    panel.classList.add('open');
-    badge.classList.add('hidden');
-    if (!greeted) {
-      addMessage("Hi! I'm the llemonai Help Bot. Ask me about llemonAI Wi-Fi Scanner, llemonAI PDF Annotator, llemonAI PDF Shrinker or Insurance Vault, pick a common question below, type your own, or attach your llemonAI Wi-Fi Scanner report (paperclip icon) for advice based on your actual numbers.", 'bot');
-      showMenu();
-      greeted = true;
-    }
-  }
-
-  function handleSend() {
-    var text = input.value.trim();
-    if (!text) return;
-    askAi(text);
-  }
-
-  sendBtn.addEventListener('click', handleSend);
-  input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') handleSend();
-  });
-
-  toggle.addEventListener('click', function () {
-    if (panel.classList.contains('open')) {
-      panel.classList.remove('open');
-    } else {
-      openChat();
-    }
-  });
-  closeBtn.addEventListener('click', function () { panel.classList.remove('open'); });
-})();
-</script>
 
 <script src="assets/video.js" defer></script>
 </body>
