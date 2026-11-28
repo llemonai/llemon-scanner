@@ -12,14 +12,14 @@
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://llemonai.in/organizer.html" />
-<meta property="og:title" content="llemonAI PDF Organizer — Change the resolution of each PDF page" />
+<meta property="og:title" content="llemonAI PDF Organizer — Change the resolution and page size of each PDF page" />
 <meta property="og:description" content="Shrink only the photos and scans that make a PDF big; keep text pages sharp. Free for Windows, macOS and Android: page size per page, passwords, blur, reorder, rotate, combine PDF/Word/text files, page numbers, print." />
 <meta property="og:image" content="https://llemonai.in/screenshots/organizer-sizes.png" />
 <meta property="og:image:width" content="1800" />
 <meta property="og:image:height" content="1125" />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="llemonAI PDF Organizer — Change the resolution of each PDF page" />
+<meta name="twitter:title" content="llemonAI PDF Organizer — Change the resolution and page size of each PDF page" />
 <meta name="twitter:description" content="Shrink only the photos and scans that make a PDF big; keep text pages sharp. Free for Windows, macOS and Android." />
 <meta name="twitter:image" content="https://llemonai.in/screenshots/organizer-sizes.png" />
 
@@ -139,16 +139,16 @@
 <header class="hero" id="top">
   <div class="wrap">
     <p class="eyebrow"><b>Free</b> &middot; Windows, macOS and Android &middot; version 1.7.0 &middot; works offline</p>
-    <h1>Shrink the pages that are big.<br/><span class="accent">Keep the rest sharp.</span></h1>
-    <p class="lead">Most PDF compressors squeeze the whole file at one setting. llemonAI PDF Organizer lets you choose the resolution for each page: shrink the photos and scans that make a file too big to email or upload, and leave text pages exactly as they are. It also changes the page size of the pages you pick, opens and adds passwords, and blurs out private details before you share.</p>
+    <h1>Shrink the big pages. Resize the odd ones.<br/><span class="accent">Keep the rest exactly as it is.</span></h1>
+    <p class="lead">Most PDF tools apply one setting to the whole file. llemonAI PDF Organizer works page by page: lower the <b>resolution</b> of just the photos and scans that make a file too big to email or upload, and change the <b>page size</b> of just the pages that need it, such as a Letter page in an A4 bundle. Every other page stays sharp, searchable and untouched. It also opens and adds passwords, and blurs private details before you share.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#download">Download free</a>
       <a class="btn btn-plain" href="#resolution">How it works</a>
     </div>
     <p class="small">Windows 10/11: one portable .exe, no installer &middot; macOS 12 or later, Apple Silicon and Intel &middot; Android 8.0 or later</p>
     <figure class="hero-shot">
-      <div class="frame"><picture><source srcset="screenshots/organizer-sizes.webp" type="image/webp" /><img src="screenshots/organizer-sizes.png" width="1800" height="1125" alt="llemonAI PDF Organizer showing six page thumbnails, each with its file size, paper size and resolution; two photo pages of 3.5 MB and a scanned letter of 8.2 MB at 300 dpi are selected, text pages are under 1 KB" /></picture></div>
-      <figcaption>Every page shows its file size, paper size and resolution. Here the two photos and the scanned letter are selected. Demo report.</figcaption>
+      <div class="frame"><picture><source srcset="screenshots/organizer-sizes.webp" type="image/webp" /><img src="screenshots/organizer-sizes.png" width="1800" height="1125" alt="llemonAI PDF Organizer showing six page thumbnails, each with its file size, paper size and resolution; two photo pages of 3.5 MB and a scanned letter of 8.2 MB are selected, text pages are under 1 KB, and page 5 is US Letter among A4 pages" /></picture></div>
+      <figcaption>Every page shows its file size, paper size and resolution: the two photos and the scanned letter make the file big, and page 5 is Letter in an A4 report. Demo report.</figcaption>
     </figure>
   </div>
 </header>
@@ -166,7 +166,7 @@
 <!-- tutorial:end -->
 <section id="resolution">
   <div class="wrap">
-    <p class="kicker">Page-by-page resolution</p>
+    <p class="kicker">Page by page</p>
     <div class="narrow">
       <h2>Change the resolution of just the pages you choose.</h2>
       <p class="muted">A report with a few photos and a scanned letter can easily reach 15&nbsp;MB, almost all of it in three pages. Shrinking the whole file blurs every page. Shrinking only those three doesn't.</p>
@@ -201,6 +201,16 @@
       <li><b>Resolution&hellip;</b>: choose dpi, colour or grayscale, JPEG or PNG. The preview shows the size before and after.</li>
       <li><b>Apply</b> and watch the file size drop. A page that would only get bigger as a picture is left as it is.</li>
     </ol>
+
+    <div class="feature" id="pagesize" style="margin-top:40px">
+      <div class="text">
+        <h3>Change the page size of just the pages that need it</h3>
+        <p>A bundle put together from several sources often mixes A4 with US Letter, Legal or an odd scan size. Every page shows its paper size, so the odd one stands out.</p>
+        <p>Select it and choose <b>Page size&hellip;</b>: A3, A4, A5, Letter, Legal and more, or your own size in millimetres. The content is scaled to fit, or kept at its size with the margins adjusted. Do one page, the pages you select, or the whole file.</p>
+        <p>Text stays text: nothing becomes a picture, so the page stays sharp, searchable and small. Handy when a court, a university or an office wants everything on A4.</p>
+      </div>
+      <figure><div class="frame"><picture><source srcset="screenshots/organizer-pagesize.webp" type="image/webp" /><img src="screenshots/organizer-pagesize.png" width="1800" height="1125" loading="lazy" alt="The Change page size dialog for page 5 only, set to A4 with the content scaled to fit, showing the size now (Letter, 216 by 279 mm) and the new size (A4, 210 by 297 mm)" /></picture></div><figcaption>Only page 5 changes, from Letter to A4. The other pages are not touched.</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -214,23 +224,14 @@
 
     <div class="feature">
       <div class="text">
-        <h3>Change the page size, page by page</h3>
-        <p>Every page shows its paper size: A4, Letter, or its size in millimetres. <b>Page size&hellip;</b> gives one page, the pages you select or the whole file a new size (A3, A4, A5, Letter, Legal and more, or your own), with the content scaled to fit or kept as it is.</p>
-        <p>Text stays text: nothing becomes a picture, so the pages stay sharp and searchable. Handy when a court, a university or an office wants everything on A4.</p>
-      </div>
-      <figure><div class="frame"><picture><source srcset="screenshots/organizer-pagesize.webp" type="image/webp" /><img src="screenshots/organizer-pagesize.png" width="1800" height="1125" loading="lazy" alt="The Change page size dialog set to Letter for all six pages, showing the size now (A4, 210 by 297 mm) and the new size (Letter, 216 by 279 mm)" /></picture></div></figure>
-    </div>
-
-    <div class="feature flip">
-      <div class="text">
         <h3>Open, add or remove a password</h3>
         <p>A password-protected PDF asks for its password and then opens like any other. When you save, keep the password, choose a new one, or save without one. <b>Password</b> in the toolbar locks any document.</p>
-        <p>Files are locked with AES-256, which every PDF reader can open. The password never leaves your device.</p>
+        <p>Files are locked with AES-256, which current PDF readers open. The password never leaves your device.</p>
       </div>
       <figure><div class="frame"><picture><source srcset="screenshots/organizer-password.webp" type="image/webp" /><img src="screenshots/organizer-password.png" width="1800" height="1125" loading="lazy" alt="The Save dialog with With a password selected and the password typed twice, and the note that the file is locked with AES-256" /></picture></div></figure>
     </div>
 
-    <div class="feature">
+    <div class="feature flip">
       <div class="text">
         <h3>Blur or black out private details</h3>
         <p>Before you send a document, hide a name, an address, an account number or a signature: open the page, choose <b>Blur area</b> or <b>Black out area</b>, and drag over it.</p>
@@ -239,7 +240,7 @@
       <figure><div class="frame"><picture><source srcset="screenshots/organizer-blur.webp" type="image/webp" /><img src="screenshots/organizer-blur.png" width="1800" height="1125" loading="lazy" alt="A scanned letter in the page view: the heading is blacked out, two lines of text and the signature are blurred" /></picture></div></figure>
     </div>
 
-    <div class="feature flip">
+    <div class="feature">
       <div class="text">
         <h3>Add or delete page numbers</h3>
         <p>Number every page as "Page 1 of 10", "1 / 10" and more, in six positions, skipping the cover if you like. Or find and remove the numbers already in a document.</p>
