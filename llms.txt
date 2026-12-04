@@ -1,0 +1,43 @@
+# llemonAI
+
+> llemonAI makes free, offline apps for Windows, macOS and Android, each doing one job well: a PDF annotator built for advocates, a bare acts library, a PDF size reducer, a passport photo maker and a Wi-Fi analyzer. Every app is free, with no subscription, no account and no ads, and files stay on the user's device.
+
+The flagship is llemonAI PDF Annotator (formerly llemonAI Reader), version 2.0.6, made first for Indian advocates who argue from paper books on a tablet or laptop. Its main strengths:
+
+- Free, every feature, on Windows, macOS and Android; one portable .exe on Windows, under 2 MB on Android.
+- White paper beside the PDF: numbered pages for typed and handwritten notes, each linked to its place in the PDF. Copy a passage, drag over an area, or circle a paragraph with the pen and pull it out; the place stays marked on the PDF.
+- Built-in scanner: photograph a document handed over in court with the tablet camera; the app finds the edges, straightens and cleans it, and adds it to the open PDF as a new page.
+- Android stylus handling: once a stylus is used only it writes, a finger scrolls, links and erases, a resting palm is ignored, and a Finger button lets a finger write when the stylus is flat.
+- Tested with PDFs of more than 70,000 pages; files of any size open and save on Windows and macOS.
+- Paper book numbering (Go to page by printed page number), appended documents that keep their own page numbers, Compare for two witness statements side by side, and one tap to llemonAI Bare Acts.
+- Presentation mode on Windows and macOS: a projector or video call sees only the PDF page.
+- Everything is saved inside the PDF itself as standard annotations; no project files.
+- Also: password-protected PDFs, Hide part (blur or blank out), make big scans smaller, merge PDF and Word files, highlight scanned pages, search, bookmarks, export and print.
+
+## Apps
+
+- [llemonAI PDF Annotator](https://llemonai.in/reader.html): free PDF reader, annotator and presentation tool for Windows, macOS and Android, with linked notes, a built-in scanner, stylus and palm handling, paper book numbering and presentation mode. Full feature list and FAQ on the page.
+- [llemonAI Bare Acts](https://llemonai.in/bare-acts.html): every central act on India Code and the acts of every state, as the official PDFs; highlight, write and keep notes on each act, offline. Windows, macOS and Android.
+- [llemonAI PDF Organizer](https://llemonai.in/organizer.html): shrink only the photo and scan pages of a PDF and keep text sharp (15 MB down to 192 KB), change page sizes, add or remove passwords, blur private details, reorder, merge Word files, add page numbers.
+- [llemonAI Photo Editor](https://llemonai.in/image-editor.html): Indian passport photos (35×45 mm, 630×810 under 250 KB), background removal with on-device AI, cut photos to any KB, print collages.
+- [llemonAI Wi-Fi Scanner](https://llemonai.in/scanner.html): scan nearby Wi-Fi networks, channel congestion and signal history, beacon frame decoding and PDF field reports, for IT engineers.
+
+## Guides
+
+- [Present a PDF on Zoom without showing your desktop](https://llemonai.in/present-pdf-on-zoom.html)
+- [Combine Word and PDF files into one PDF, offline](https://llemonai.in/combine-word-and-pdf.html)
+- [Reduce PDF size without blurring the text](https://llemonai.in/reduce-pdf-size.html)
+- [Make an Indian passport photo at home](https://llemonai.in/passport-photo-at-home.html)
+- [Reduce photo size to 50 KB, 20, 100 or 250 KB](https://llemonai.in/reduce-photo-size-kb.html)
+- [Find the best Wi-Fi channel on Windows 11](https://llemonai.in/best-wifi-channel.html)
+
+## Downloads
+
+- [PDF Annotator releases on GitHub](https://github.com/llemonai/llemon-reader/releases/latest)
+- [Bare Acts releases on GitHub](https://github.com/llemonai/llemon-bare-acts/releases/latest)
+
+## Optional
+
+- [Bare Acts privacy policy and disclaimer](https://llemonai.in/bare-acts-privacy.html)
+- [YouTube channel with tutorials](https://www.youtube.com/@llemon-c1x)
+- Contact: llemonai.us@gmail.com
