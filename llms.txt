@@ -38,6 +38,10 @@ The flagship is llemonAI PDF Annotator (formerly llemonAI Reader), version 2.0.6
 
 ## Optional
 
+- [PDF Annotator privacy policy](https://llemonai.in/reader-privacy.html): collects nothing; documents and notes never leave the device
 - [Bare Acts privacy policy and disclaimer](https://llemonai.in/bare-acts-privacy.html)
+- [PDF Organizer privacy policy](https://llemonai.in/organizer-privacy.html)
+- [Photo Editor privacy policy](https://llemonai.in/image-editor-privacy.html)
+- [Wi-Fi Scanner privacy policy](https://llemonai.in/scanner-privacy.html)
 - [YouTube channel with tutorials](https://www.youtube.com/@llemon-c1x)
 - Contact: llemonai.us@gmail.com
