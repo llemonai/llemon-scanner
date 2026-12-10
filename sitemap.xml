@@ -113,4 +113,10 @@
   <url><loc>https://llemonai.in/organizer-privacy.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://llemonai.in/image-editor-privacy.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://llemonai.in/scanner-privacy.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url>
+    <loc>https://llemonai.in/experiences.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

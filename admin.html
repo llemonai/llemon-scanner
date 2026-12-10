@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Comments: approve | llemonai</title>
+<link rel="icon" href="assets/favicon.ico" sizes="any" />
+<link rel="stylesheet" href="assets/site.css" />
+<style>
+  section { padding: 40px 0; }
+  .adm-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+  .adm-tabs button[aria-pressed="true"] { background: var(--lemon); color: #16140f; border-color: var(--lemon); }
+  .adm-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .adm-meta { font-size: 13px; color: var(--ink-2); }
+  .btn-danger { color: #ff8a80; border-color: #6b3a36; background: transparent; }
+</style>
+</head>
+<body>
+<section>
+  <div class="wrap">
+    <p class="kicker">Experiences</p>
+    <h1>Approve comments</h1>
+    <p class="muted">Only approved comments show on the home page and on <a href="experiences.html">Experiences</a>.</p>
+
+    <form id="login" class="say-form">
+      <label>Admin password <input id="pw" type="password" autocomplete="current-password" required /></label>
+      <div><button class="btn btn-primary" type="submit">Open</button></div>
+      <p class="say-msg" id="loginMsg" role="status"></p>
+    </form>
+
+    <div id="panel" hidden>
+      <div class="adm-tabs" role="group" aria-label="Which comments">
+        <button class="btn btn-plain btn-sm" data-status="pending" aria-pressed="true">Waiting</button>
+        <button class="btn btn-plain btn-sm" data-status="approved" aria-pressed="false">Shown</button>
+        <button class="btn btn-plain btn-sm" data-status="hidden" aria-pressed="false">Hidden</button>
+        <button class="btn btn-plain btn-sm" id="logout" type="button">Lock</button>
+      </div>
+      <p class="say-msg" id="msg" role="status"></p>
+      <div class="say-list" id="list"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const API = 'https://llemonai-comments.llemonai-us.workers.dev/api/admin/comments';
+  const KEY = 'llemonai-comments-admin';
+  const $ = (s) => document.querySelector(s);
+  let status = 'pending';
+  const NAMES = { pending: 'Waiting', approved: 'Shown', hidden: 'Hidden' };
+
+  const call = async (path, opts = {}) => {
+    const r = await fetch(API + path, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionStorage.getItem(KEY) || ''}` } });
+    const out = await r.json().catch(() => ({}));
+    if (r.status === 401) { lock('Wrong password.'); throw new Error('locked'); }
+    if (!r.ok) throw new Error(out.error || `HTTP ${r.status}`);
+    return out;
+  };
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  function card(c) {
+    const box = el('figure', 'say');
+    const stars = el('div', 'stars', '★'.repeat(c.stars));
+    if (c.stars < 5) stars.append(el('span', 'off', '★'.repeat(5 - c.stars)));
+    const who = el('figcaption', 'who-said');
+    who.append(el('b', '', c.name));
+    if (c.role) who.append(`, ${c.role}`);
+    box.append(stars, el('blockquote', '', c.text), who, el('span', 'app-tag', c.app), el('div', 'adm-meta', new Date(c.created).toLocaleString()));
+    const acts = el('div', 'adm-acts');
+    const act = (label, action, cls = 'btn-plain') => {
+      const b = el('button', `btn btn-sm ${cls}`, label);
+      b.type = 'button';
+      b.addEventListener('click', async () => {
+        if (action === 'delete' && !confirm(`Delete the comment from ${c.name} for good?`)) return;
+        b.disabled = true;
+        try { await call(`/${c.id}`, { method: 'POST', body: JSON.stringify({ action }) }); await show(); }
+        catch (e) { if (e.message !== 'locked') { $('#msg').textContent = e.message; $('#msg').className = 'say-msg err'; } b.disabled = false; }
+      });
+      acts.append(b);
+    };
+    if (c.status !== 'approved') act('Approve', 'approve', 'btn-primary');
+    if (c.status !== 'hidden') act('Hide', 'hide');
+    act('Delete', 'delete', 'btn-danger');
+    box.append(acts);
+    return box;
+  }
+
+  async function show() {
+    const out = await call(`?status=${status}`);
+    document.querySelectorAll('[data-status]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.status === status));
+      b.textContent = `${NAMES[b.dataset.status]} (${out.counts[b.dataset.status] || 0})`;
+    });
+    $('#msg').textContent = out.comments.length ? '' : 'Nothing here.';
+    $('#msg').className = 'say-msg';
+    $('#list').replaceChildren(...out.comments.map(card));
+  }
+
+  function lock(text = '') {
+    sessionStorage.removeItem(KEY);
+    $('#panel').hidden = true;
+    $('#login').hidden = false;
+    $('#loginMsg').textContent = text;
+    $('#loginMsg').className = 'say-msg err';
+  }
+
+  $('#login').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    sessionStorage.setItem(KEY, $('#pw').value);
+    $('#pw').value = '';
+    try { await show(); $('#login').hidden = true; $('#panel').hidden = false; } catch (err) { if (err.message !== 'locked') lock(err.message); }
+  });
+  document.querySelectorAll('[data-status]').forEach((b) => b.addEventListener('click', () => { status = b.dataset.status; show().catch(() => {}); }));
+  $('#logout').addEventListener('click', () => lock(''));
+  if (sessionStorage.getItem(KEY)) show().then(() => { $('#login').hidden = true; $('#panel').hidden = false; }).catch(() => {});
+})();
+</script>
+</body>
+</html>
