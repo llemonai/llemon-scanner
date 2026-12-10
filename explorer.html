@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>File Manager for Android That Works Like Your PC | llemonAI Explorer</title>
+<meta name="description" content="Moved from a Windows PC to an Android phone or tablet and can't find your files? llemonAI Explorer gives you drive C:, folders, Details view, Cut/Copy/Paste, Recycle Bin and right-click menus, the way you already know. Free." />
+<link rel="canonical" href="https://llemonai.in/explorer.html" />
+<link rel="icon" href="assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="assets/favicon-32.png" sizes="32x32" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://llemonai.in/explorer.html" />
+<meta property="og:title" content="llemonAI Explorer: a PC-style file manager for Android" />
+<meta property="og:description" content="Drive C:, folders, Details view, Cut/Copy/Paste, Recycle Bin and right-click menus on your Android phone or tablet. Made for people who grew up on Windows PCs. Free." />
+<meta property="og:image" content="https://llemonai.in/screenshots/explorer-details.png" />
+<meta property="og:image:width" content="1800" />
+<meta property="og:image:height" content="1152" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="llemonAI Explorer: a PC-style file manager for Android" />
+<meta name="twitter:description" content="Drive C:, folders, Details view, Cut/Copy/Paste, Recycle Bin and right-click menus on your Android phone or tablet. Free." />
+<meta name="twitter:image" content="https://llemonai.in/screenshots/explorer-details.png" />
+
+<meta name="keywords" content="android file manager like windows, windows explorer for android, pc file manager android, find files on android, where are my downloads android, android recycle bin, file explorer android tablet, switch from windows to android" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "llemonAI Explorer",
+  "operatingSystem": "Android 11 and later",
+  "applicationCategory": "UtilitiesApplication",
+  "softwareVersion": "1.0.0",
+  "description": "A file manager for Android phones and tablets that looks and works like the file explorer on a Windows PC: drive letters, Details view, Cut/Copy/Paste, Recycle Bin, right-click menus and tabs.",
+  "url": "https://llemonai.in/explorer.html",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "screenshot": [
+    "https://llemonai.in/screenshots/explorer-details.png",
+    "https://llemonai.in/screenshots/explorer-home.png",
+    "https://llemonai.in/screenshots/explorer-menu.png"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Where is drive C: on Android?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Android has no drive letters. Its main storage is a folder called /storage/emulated/0. llemonAI Explorer shows it as Internal Storage (C:), an SD card as D: and a USB drive as E:, and you can type paths such as C:\\Download in the address bar." } },
+    { "@type": "Question", "name": "Where do my downloads go on Android?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Into the Download folder on internal storage. In llemonAI Explorer it is pinned under Quick access as Downloads, exactly where it is on a PC." } },
+    { "@type": "Question", "name": "Does Android have a Recycle Bin?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not for ordinary files. llemonAI Explorer adds one: files you delete from internal storage go to its Recycle Bin, and you can restore them or empty the bin later." } }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/site.css" />
+<style>
+  .map { width:100%; border-collapse:collapse; margin-top:18px; font-size:.95rem }
+  .map th, .map td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:top }
+  .map thead th { font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted) }
+  .map td:first-child { font-weight:600 }
+  .map td:last-child { color:var(--text) }
+  .map-scroll { overflow-x:auto }
+  .steps { counter-reset: s; list-style:none; padding:0; margin:18px 0 0 }
+  .steps li { counter-increment:s; position:relative; padding:0 0 14px 44px }
+  .steps li::before { content:counter(s); position:absolute; left:0; top:-2px; width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; font-weight:700; font-size:.9rem }
+  .faq details { border-bottom:1px solid var(--border); padding:14px 0 }
+  .faq summary { cursor:pointer; font-weight:600 }
+  .faq p { margin:10px 0 0 }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="wm" href="#top" title="llem = Large Language Embedded Model &middot; AI = Artificial Intelligence">
+      <span class="wm-sr">llemonAI Explorer</span><span class="wm-llm" data-t="llem" aria-hidden="true"></span>
+      <svg class="wm-o" viewBox="0 0 100 112" aria-hidden="true">
+        <path d="M50 32 C31 30 21 16 22 3 C37 4 50 15 50 32 Z" fill="#3d8b3d"/>
+        <path d="M50 32 C51 15 63 4 79 3 C80 17 68 30 50 32 Z" fill="#4caf50"/>
+        <circle cx="50" cy="71" r="38" fill="#f2b705"/>
+        <circle cx="47" cy="68" r="36" fill="#ffd23f"/>
+        <ellipse cx="36" cy="54" rx="9" ry="12" fill="#fff" opacity="0.35"/>
+        <circle cx="50" cy="33" r="5" fill="#d99a00"/>
+        <circle cx="50" cy="108" r="4.5" fill="#d99a00"/>
+      </svg>
+      <span class="wm-n" data-t="n" aria-hidden="true"></span><span class="wm-ai" data-t="AI" aria-hidden="true"></span><span class="wm-product" aria-hidden="true">Explorer</span>
+    </a>
+    <a class="home" href="index.html">&larr; llemonai.in</a>
+    <nav>
+      <a class="opt" href="#why">Why</a>
+      <a class="opt" href="#features">Features</a>
+      <a class="opt" href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-sm" href="#download">Download</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow"><b>Free</b> &middot; Android phones and tablets &middot; version 1.0.0 &middot; no signup</p>
+    <h1>Moved from a PC to Android?<br/><span class="accent">Your files, the way you know them.</span></h1>
+    <p class="lead">Where did my download go? Where is drive C:? How do I copy a folder? llemonAI Explorer answers all of it by looking and working like the file explorer you used on your Windows PC for years: drive letters, Details view, Cut, Copy and Paste, right-click menus and a Recycle Bin.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#download">Download free</a>
+      <a class="btn btn-plain" href="#why">What's different on Android</a>
+    </div>
+    <p class="small">Android 11 or later &middot; phones and tablets, best on a tablet in landscape &middot; works offline</p>
+    <figure class="hero-shot">
+      <div class="frame"><img src="screenshots/explorer-details.png" width="1800" height="1152" alt="llemonAI Explorer on an Android tablet showing This PC, Internal Storage (C:) in Details view with Name, Date modified, Type and Size columns, a navigation pane with Quick access, and a command bar with New, Cut, Copy, Paste, Rename, Share, Delete, Sort and View" /></div>
+      <figcaption>Internal Storage (C:) in Details view on an Android tablet, with Quick access and This PC on the left.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <p class="kicker">The problem</p>
+    <div class="narrow">
+      <h2>Android hides your files. We put them back where you expect.</h2>
+      <p class="muted">Android's own file apps are built around "recent photos" and "categories". If you have managed files on a PC, you are left hunting. Here is how the PC habits you already have map onto Android, and what llemonAI Explorer does about each one.</p>
+    </div>
+    <div class="map-scroll">
+      <table class="map">
+        <thead><tr><th>On your PC</th><th>On Android, normally</th><th>In llemonAI Explorer</th></tr></thead>
+        <tbody>
+          <tr><td>Drive C:</td><td>A folder called /storage/emulated/0, or just "Internal storage"</td><td><b>Internal Storage (C:)</b> under This PC, with free space bar. SD card is D:, USB drive E:</td></tr>
+          <tr><td>Typing C:\Users\me\Downloads</td><td>No address bar</td><td>A real address bar: tap it and type <b>C:\Download</b>, or tap any part of the path to jump back</td></tr>
+          <tr><td>Downloads, Documents, Pictures</td><td>Scattered across apps</td><td>Pinned under <b>Quick access</b>, same names, same icons</td></tr>
+          <tr><td>Right-click</td><td>Nothing, or a long list of icons</td><td><b>Press and hold</b> for the right-click menu: Open, Open with, Cut, Copy, Rename, Compress to ZIP, Properties</td></tr>
+          <tr><td>Details view with columns</td><td>Big tiles, little information</td><td><b>Details</b> with Name, Date modified, Type and Size. Tap a column to sort. Or Large icons, List, Tiles</td></tr>
+          <tr><td>Ctrl+C, Ctrl+V</td><td>Share sheets and "move to" pickers</td><td><b>Cut, Copy, Paste</b> in the command bar, with the familiar copy dialog and "Replace or Skip Files"</td></tr>
+          <tr><td>Recycle Bin</td><td>Deleted means gone</td><td>A <b>Recycle Bin</b> with Restore and Empty Recycle Bin</td></tr>
+          <tr><td>F2 to rename</td><td>A pop-up box</td><td><b>Rename in place</b>, with the name selected and the extension left alone</td></tr>
+          <tr><td>File name extensions, hidden items</td><td>Hidden from you</td><td><b>View &rarr; Show</b>: file name extensions, hidden items, item check boxes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <p class="kicker">Features</p>
+    <div class="narrow">
+      <h2>Everything in the place your hands already know.</h2>
+      <p class="muted">Tabs at the top, Back / Forward / Up beside the address bar, the command bar below, the navigation pane on the left, the status bar at the bottom.</p>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <h3>Home, Quick access and This PC</h3>
+        <p>Open the app and you see Home: your pinned folders and the files you opened recently. This PC lists every drive with a free-space bar. Pin any folder to Quick access from its menu.</p>
+        <ul class="ticks">
+          <li>Downloads, Documents, Pictures, Music, Videos and Camera pinned for you</li>
+          <li>SD cards and USB drives show up as D:, E: and so on</li>
+          <li>Gallery shows every photo and video by month</li>
+        </ul>
+      </div>
+      <figure><div class="frame"><img src="screenshots/explorer-home.png" width="1800" height="1152" loading="lazy" alt="llemonAI Explorer Home page with Quick access tiles for Downloads, Documents, Pictures, Music, Videos and Camera, and a Recent section" /></div></figure>
+    </div>
+
+    <div class="feature flip">
+      <div class="text">
+        <h3>Press and hold is right-click</h3>
+        <p>The menu you know, with Open, Open in new tab, Open with, Pin to Quick access, Compress to ZIP file, Copy as path and Properties. Properties shows the size, what a folder contains, the created and modified dates and, for a drive, the used and free space chart.</p>
+        <ul class="ticks">
+          <li>Press and hold empty space for View, Sort by, Paste and New</li>
+          <li>New folder and New text document, ready to name</li>
+        </ul>
+      </div>
+      <figure><div class="frame"><img src="screenshots/explorer-menu.png" width="1800" height="1152" loading="lazy" alt="llemonAI Explorer showing the press-and-hold menu on Internal Storage (C:) with Open, Open in new tab, Pin to Quick access and Properties" /></div></figure>
+    </div>
+
+    <div class="also">
+      <div><h3>Copy like a PC</h3><p>Cut, Copy and Paste between folders and drives. A progress window shows percent complete and time remaining, and asks Replace, Skip or Keep both when a file already exists.</p></div>
+      <div><h3>Recycle Bin</h3><p>Deleted files from internal storage go to the Recycle Bin. Restore them to where they were, or empty the bin. Shift+Delete, or Permanently delete in the menu, skips it.</p></div>
+      <div><h3>Search with wildcards</h3><p>Search the current folder and everything under it. <span class="mono">*.pdf</span> and <span class="mono">invoice?.xlsx</span> work as they do on a PC.</p></div>
+      <div><h3>ZIP files</h3><p>Compress to ZIP file, and Extract All to the folder you choose.</p></div>
+      <div><h3>Tabs</h3><p>Open folders in new tabs and switch between them, as in the newest PC file explorer.</p></div>
+      <div><h3>Built-in text editor</h3><p>.txt, .log, .json, .csv and other text files open in a simple editor with Save, word wrap and zoom.</p></div>
+      <div><h3>Keyboard shortcuts</h3><p>On a tablet with a keyboard: Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+A, Delete, F2, F5, Alt+Left, Alt+Up, Ctrl+T and Ctrl+W.</p></div>
+      <div><h3>Light and dark</h3><p>Follows your Android theme, in the familiar light grey and dark colours.</p></div>
+      <div><h3>Private</h3><p>No account, no ads, no tracking. Your files never leave your device. The app works fully offline.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="start">
+  <div class="wrap">
+    <p class="kicker">Getting started</p>
+    <div class="narrow"><h2>Three things to know on day one.</h2></div>
+    <ol class="steps">
+      <li><b>Tap to open, tap the check box to select.</b> Tap a folder or file to open it. Tap the small box at the left of an item to select it; while something is selected, taps add more items. Prefer the PC way? Choose <i>Double-tap to open</i> in <b>&middot;&middot;&middot; &rarr; Options</b>.</li>
+      <li><b>Press and hold = right-click.</b> Hold on a file, a folder, a drive or empty space for its menu.</li>
+      <li><b>Allow file access once.</b> On first start Android asks you to turn on <i>Allow access to manage all files</i>. A file manager needs it to show and move your files; nothing is sent anywhere.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="download">
+  <div class="wrap">
+    <p class="kicker">Download</p>
+    <div class="narrow">
+      <h2>Free, for Android phones and tablets.</h2>
+      <p class="muted">Android 11 or later. One .apk, installed directly; not on the Play Store yet.</p>
+    </div>
+    <div class="whats-new">
+      <p><strong>New in 1.0.0:</strong> the first release. Tabs, address bar, Quick access, This PC with drive letters, Details and icon views, Cut / Copy / Paste, Recycle Bin, ZIP, search, Properties, the built-in text editor, and Minimize and Close buttons in the title bar.</p>
+      <p>Updates come from inside the app: <b>&middot;&middot;&middot; &rarr; About llemonAI Explorer &rarr; Check for updates</b>. Tick <i>Include beta versions</i> there to try test builds early.</p>
+    </div>
+    <div class="dl-list">
+      <div class="dl-row">
+        <h3>Android <span class="rec">Recommended</span></h3>
+        <div class="meta">Android 11 or later, phones and tablets. One .apk (about 15&nbsp;MB).</div>
+        <div class="act"><a class="btn btn-primary" href="#" id="dl-android">Download .apk</a><div class="dl-count" id="count-android"></div></div>
+        <details class="checksum"><summary>SHA256 checksum</summary><span class="mono" id="sha-android">Published with the release on GitHub.</span></details>
+      </div>
+    </div>
+    <p class="small" style="margin-top:14px" id="dl-total-line"></p>
+    <p class="fine">The file is signed with llemonai's own certificate, not a public authority, so Android may ask you to allow installs from your browser. That is expected. To check the download, compare its SHA256 with the one above.</p>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <p class="kicker">Questions</p>
+    <div class="narrow"><h2>New to Android? Start here.</h2></div>
+    <details><summary>Where is drive C: on Android?</summary><p>Android has no drive letters. Its main storage is a folder called <span class="mono">/storage/emulated/0</span>. llemonAI Explorer shows it as Internal Storage (C:), an SD card as D: and a USB drive as E:, and you can type paths such as <span class="mono">C:\Download</span> in the address bar.</p></details>
+    <details><summary>Where do my downloads go?</summary><p>Into the <b>Download</b> folder on internal storage. In llemonAI Explorer it is pinned under Quick access as Downloads, exactly where it is on a PC.</p></details>
+    <details><summary>How do I open a file?</summary><p>Tap it. Android opens it in the app that handles that type (a PDF in your PDF app, a photo in Photos). To pick another app, press and hold the file and choose <b>Open with</b>. Text files open in the built-in editor.</p></details>
+    <details><summary>Does Android have a Recycle Bin?</summary><p>Not for ordinary files, so llemonAI Explorer adds one. Files you delete from internal storage go to its Recycle Bin, where you can restore them or empty the bin. Files on an SD card or USB drive are deleted straight away, as removable drives are on a PC, and the app asks first.</p></details>
+    <details><summary>Why does it need "All files access"?</summary><p>Android only lets an app see and move all your folders with this permission. Every full file manager needs it. llemonAI Explorer uses it only to show and change files on your device and never sends them anywhere.</p></details>
+    <details><summary>Is this made by Microsoft?</summary><p>No. llemonAI Explorer is an independent app by llemonAI, designed to feel familiar to people who use Windows. Windows is a trademark of Microsoft Corporation.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; <span id="year"></span> llemonai.in &middot; llemonAI Explorer</div>
+    <div>Also from llemonai: <a href="reader.html">PDF Annotator</a> &middot; <a href="bare-acts.html">Bare Acts</a> &middot; <a href="organizer.html">PDF Organizer</a> &middot; <a href="image-editor.html">Photo Editor</a> &middot; <a href="scanner.html">Wi-Fi Scanner</a></div>
+    <div><a href="https://www.youtube.com/@llemon-c1x">YouTube</a> &middot; <a href="mailto:llemonai.us@gmail.com">llemonai.us@gmail.com</a> &middot; <a href="explorer-privacy.html">Privacy policy</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var VERSION = '1.0.0';
+  document.getElementById('dl-android').href = 'https://github.com/llemonai/llemon-explorer/releases/download/v' + VERSION + '/llemonAI-Explorer-' + VERSION + '-android.apk';
+
+  // Download count and checksum from GitHub's public Releases API (no backend of our own).
+  fetch('https://api.github.com/repos/llemonai/llemon-explorer/releases?per_page=100')
+    .then(function (res) { if (!res.ok) throw new Error('GitHub API error ' + res.status); return res.json(); })
+    .then(function (releases) {
+      var total = 0;
+      releases.forEach(function (release) {
+        (release.assets || []).forEach(function (asset) {
+          if (asset.name.toLowerCase().indexOf('.apk') !== -1) total += asset.download_count;
+          if (asset.name === 'llemonAI-Explorer-' + VERSION + '-android.apk' && /^sha256:/.test(asset.digest || '')) {
+            document.getElementById('sha-android').textContent = asset.digest.slice(7).toUpperCase();
+          }
+        });
+      });
+      if (total > 0) document.getElementById('count-android').innerHTML = '<span class="n">' + total.toLocaleString() + '</span> downloads';
+    })
+    .catch(function () { /* rate limit or offline: the download button still works */ });
+</script>
+</body>
+</html>

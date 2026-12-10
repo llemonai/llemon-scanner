@@ -472,6 +472,12 @@ picture { display: contents; }
 .say-form textarea { min-height: 140px; resize: vertical; }
 .say-form input:focus, .say-form select:focus, .say-form textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
 .say-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.say-captcha { display: grid; gap: 8px; }
+.say-captcha-title { font-weight: 600; font-size: 15px; }
+.say-captcha-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.say-captcha-img { width: 200px; height: 64px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #f4f1e8; color: #444; font-size: 13px; display: grid; place-items: center; text-align: center; }
+.say-captcha-img img { display: block; width: 200px; height: 64px; }
+.say-captcha input { max-width: 200px; text-transform: uppercase; letter-spacing: 0.2em; }
 .star-pick { display: flex; gap: 4px; border: 0; padding: 0; margin: 0; }
 .star-pick legend { font-weight: 600; font-size: 15px; margin-bottom: 6px; padding: 0; }
 .star-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }

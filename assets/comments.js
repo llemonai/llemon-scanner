@@ -79,21 +79,55 @@
     });
     f.querySelectorAll('.star-pick input').forEach((r) => r.addEventListener('change', () => show(chosen())));
 
+    // Captcha: the server draws five letters and signs a token for them; a picture works for 10 minutes.
+    const capImg = f.querySelector('[data-captcha-img]');
+    const capInput = f.querySelector('input[name="captcha"]');
+    let capToken = '';
+    async function newCaptcha() {
+      capToken = '';
+      if (capInput) capInput.value = '';
+      if (!capImg) return;
+      capImg.textContent = 'Loading…';
+      try {
+        const r = await fetch(API.replace(/\/comments$/, '/captcha'), { cache: 'no-store' });
+        const out = await r.json();
+        capToken = out.token;
+        // the picture is SVG made by our own server; shown as an image, so nothing in it can run
+        const img = new Image(200, 64);
+        img.alt = '';
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(out.svg);
+        capImg.replaceChildren(img);
+      } catch {
+        capImg.textContent = 'Could not load the picture. Tap New letters.';
+      }
+    }
+    f.querySelector('[data-captcha-new]')?.addEventListener('click', newCaptcha);
+    newCaptcha();
+
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const say = (text, ok) => { msg.textContent = text; msg.className = `say-msg ${ok ? 'ok' : 'err'}`; };
       const data = Object.fromEntries(new FormData(f));
       data.stars = chosen();
       if (!data.stars) { say('Please choose 1 to 5 stars.', false); return; }
+      if (capImg) {
+        if (!String(data.captcha || '').trim()) { say('Please type the letters in the picture.', false); capInput?.focus(); return; }
+        data.captchaToken = capToken;
+      }
       const btn = f.querySelector('button[type="submit"]');
       btn.disabled = true;
       say('Sending…', true);
       try {
         const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
         const out = await r.json().catch(() => ({}));
-        if (!r.ok) { say(out.error || 'Could not send it. Please try again.', false); return; }
+        if (!r.ok) {
+          say(out.error || 'Could not send it. Please try again.', false);
+          if (out.captcha) { newCaptcha(); capInput?.focus(); }
+          return;
+        }
         f.reset();
         show(0);
+        newCaptcha();
         say('Thank you! Your comment will appear here once it has been checked, usually within a day.', true);
       } catch {
         say('Could not send it. Please check your internet connection and try again.', false);

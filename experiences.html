@@ -71,6 +71,7 @@
           <option>PDF Organizer</option>
           <option>Photo Editor</option>
           <option>Wi-Fi Scanner</option>
+          <option>Explorer</option>
           <option>llemonAI in general</option>
         </select>
       </label>
@@ -85,6 +86,14 @@
       <label>Your comment
         <textarea name="text" required minlength="10" maxlength="1000"></textarea>
       </label>
+      <div class="say-captcha">
+        <span class="say-captcha-title">Type the letters you see</span>
+        <div class="say-captcha-row">
+          <div class="say-captcha-img" data-captcha-img role="img" aria-label="Picture of five letters to type"></div>
+          <button type="button" class="btn btn-plain say-captcha-new" data-captcha-new title="Show different letters">New letters</button>
+        </div>
+        <input name="captcha" required maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="The letters in the picture" />
+      </div>
       <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label>
       <div><button class="btn btn-primary" type="submit">Send</button></div>
       <p class="say-msg" role="status" aria-live="polite"></p>
@@ -95,11 +104,11 @@
 <footer>
   <div class="wrap">
     <div>&copy; <span id="year"></span> llemonai.in &middot; Simple, not complex. Powerful and useful.</div>
-    <div><a href="reader.html">PDF Annotator</a> &middot; <a href="bare-acts.html">Bare Acts</a> &middot; <a href="organizer.html">PDF Organizer</a> &middot; <a href="image-editor.html">Photo Editor</a> &middot; <a href="scanner.html">Wi-Fi Scanner</a></div>
+    <div><a href="reader.html">PDF Annotator</a> &middot; <a href="bare-acts.html">Bare Acts</a> &middot; <a href="organizer.html">PDF Organizer</a> &middot; <a href="image-editor.html">Photo Editor</a> &middot; <a href="explorer.html">Explorer</a> &middot; <a href="scanner.html">Wi-Fi Scanner</a></div>
     <div><a href="https://www.youtube.com/@llemon-c1x">YouTube</a> &middot; <a href="mailto:llemonai.us@gmail.com">llemonai.us@gmail.com</a></div>
   </div>
 </footer>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-<script src="assets/comments.js" defer></script>
+<script src="assets/comments.js?v=2" defer></script>
 </body>
 </html>
