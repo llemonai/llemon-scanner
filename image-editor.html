@@ -35,7 +35,7 @@
     "name": "llemonAI Photo Editor for Windows",
     "operatingSystem": "Windows 10, Windows 11",
     "applicationCategory": "MultimediaApplication",
-    "softwareVersion": "1.0.0",
+    "softwareVersion": "1.0.1",
     "description": "Free photo editor with four key features: Indian passport photos (35x45 mm, 630x810 under 250 KB, print sheets), AI background removal, change or reduce photo resolution and file size, and collages from 6x4 inch to A4. Works offline; photos are never uploaded.",
     "url": "https://llemonai.in/image-editor.html",
     "offers": {
@@ -69,7 +69,7 @@
     "name": "llemonAI Photo Editor for macOS",
     "operatingSystem": "macOS 12 and later (Apple Silicon and Intel)",
     "applicationCategory": "MultimediaApplication",
-    "softwareVersion": "1.0.0",
+    "softwareVersion": "1.0.1",
     "description": "Free photo editor with four key features: Indian passport photos (35x45 mm, 630x810 under 250 KB, print sheets), AI background removal, change or reduce photo resolution and file size, and collages from 6x4 inch to A4. Works offline; photos are never uploaded.",
     "url": "https://llemonai.in/image-editor.html#download",
     "offers": {
@@ -103,7 +103,7 @@
     "name": "llemonAI Photo Editor for Android",
     "operatingSystem": "Android 8.0 (API 26) and later",
     "applicationCategory": "MultimediaApplication",
-    "softwareVersion": "1.0.0",
+    "softwareVersion": "1.0.1",
     "description": "Free photo editor with four key features: Indian passport photos (35x45 mm, 630x810 under 250 KB, print sheets), AI background removal, change or reduce photo resolution and file size, and collages from 6x4 inch to A4. Works offline; photos are never uploaded.",
     "url": "https://llemonai.in/image-editor.html#download",
     "offers": {
@@ -256,7 +256,7 @@
 
 <header class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow"><b>Free</b> &middot; Windows, macOS and Android &middot; version 1.0.0 &middot; on-device AI, nothing uploaded</p>
+    <p class="eyebrow"><b>Free</b> &middot; Windows, macOS and Android &middot; version 1.0.1 &middot; on-device AI, nothing uploaded</p>
     <h1>Passport photos. New backgrounds.<br/><span class="accent">The right size, ready to print.</span></h1>
     <p class="lead">A free photo editor that does the four jobs people need most: make Indian passport photos, remove or change the background, reduce or change the resolution for any upload limit or print size, and arrange collages from 6&times;4&nbsp;inch to A4.</p>
     <div class="cta-row">
@@ -425,17 +425,8 @@
     </div>
     <div class="whats-new">
       <p>The app itself is still named <b>llemonAI Image Editor</b>, as are the download files; it gets the new name in a coming update.</p>
+      <p><strong>New in 1.0.1 (13 Dec 2026):</strong> on Android, <b>Minimize and Close buttons</b> at the top right, as on Windows, and the app is ready for Android 15 and 16: the photo and tools stay clear of the status bar, the camera cutout and the keyboard.</p>
       <p><strong>1.0.0 (14 Nov 2026), first release:</strong> Indian passport photos and print sheets, AI background removal and scenery backgrounds, change of resolution and file size with a before and after table, collages from 6&times;4&nbsp;in to A4, plus selections, Beauty, text and Check for updates in About.</p>
-    </div>
-    <div class="whats-new" id="beta" style="margin-top:18px">
-      <p><strong>Try the beta: 1.0.1 beta 2 (10 Dec 2026).</strong> A test build of the next version; 1.0.0 above is the stable one. On Android 15 and 16 the app now stays clear of the status bar, the camera cutout and the keyboard. On Android there are now Minimize and Close buttons at the top right, as on Windows.</p>
-      <p class="small">Beta downloads:
-        <a href="https://github.com/llemonai/llemon-image-editor/releases/download/v1.0.1-beta.2/llemonAI-Image-Editor-1.0.1-beta.2-win-x64.exe">Windows 64-bit</a> &middot;
-        <a href="https://github.com/llemonai/llemon-image-editor/releases/download/v1.0.1-beta.2/llemonAI-Image-Editor-1.0.1-beta.2-win-x86.exe">Windows 32-bit</a> &middot;
-        <a href="https://github.com/llemonai/llemon-image-editor/releases/download/v1.0.1-beta.2/llemonAI-Image-Editor-1.0.1-beta.2-macos.dmg">Mac</a> &middot;
-        <a href="https://github.com/llemonai/llemon-image-editor/releases/download/v1.0.1-beta.2/llemonAI-Image-Editor-1.0.1-beta.2-android.apk">Android</a> &middot;
-        <a href="https://github.com/llemonai/llemon-image-editor/releases/tag/v1.0.1-beta.2">notes and checksums</a>.
-        Check for updates offers only released versions, so install the beta from these links.</p>
     </div>
 
     <div class="dl-list">
@@ -483,7 +474,7 @@
       </details>
     </div>
 
-    <p class="fine">To check a download, run <span class="mono">certutil -hashfile llemonAI-Image-Editor-1.0.0-win-x64.exe SHA256</span> on Windows or <span class="mono">shasum -a 256 llemonAI-Image-Editor-1.0.0-macos.dmg</span> on a Mac, and compare it with the checksum above. The files are signed with llemonai's own certificates, not a public authority, so Windows SmartScreen may say "Unknown Publisher" and Android may ask you to allow installs from this source. Both are expected.</p>
+    <p class="fine">To check a download, run <span class="mono">certutil -hashfile llemonAI-Image-Editor-1.0.1-win-x64.exe SHA256</span> on Windows or <span class="mono">shasum -a 256 llemonAI-Image-Editor-1.0.1-macos.dmg</span> on a Mac, and compare it with the checksum above. The files are signed with llemonai's own certificates, not a public authority, so Windows SmartScreen may say "Unknown Publisher" and Android may ask you to allow installs from this source. Both are expected.</p>
   </div>
 </section>
 
@@ -518,15 +509,15 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-  var REL = 'https://github.com/llemonai/llemon-image-editor/releases/download/v1.0.0/';
-  document.getElementById('dl-x64').href = REL + 'llemonAI-Image-Editor-1.0.0-win-x64.exe';
-  document.getElementById('dl-x86').href = REL + 'llemonAI-Image-Editor-1.0.0-win-x86.exe';
-  document.getElementById('dl-android').href = REL + 'llemonAI-Image-Editor-1.0.0-android.apk';
-  document.getElementById('dl-mac').href = REL + 'llemonAI-Image-Editor-1.0.0-macos.dmg';
-  document.getElementById('sha-x64').textContent = 'D95057B7EA4094BF3F26A9F348C514BFE07F365428F4ABE7F701376728589C40';
-  document.getElementById('sha-x86').textContent = '73ED4910BCC342E3944E1B8190E2CFE4BF85425DDE4037BB8322EA58A822C082';
-  document.getElementById('sha-android').textContent = 'D4E48F9F418199951FCCF2641301603178D29B59C56D0511A3E317C46694B0A7';
-  document.getElementById('sha-mac').textContent = '480AC9D59DD528EDA3779DC8B256E9932E884D98114B6255D23A7DAC29823D35';
+  var REL = 'https://github.com/llemonai/llemon-image-editor/releases/download/v1.0.1/';
+  document.getElementById('dl-x64').href = REL + 'llemonAI-Image-Editor-1.0.1-win-x64.exe';
+  document.getElementById('dl-x86').href = REL + 'llemonAI-Image-Editor-1.0.1-win-x86.exe';
+  document.getElementById('dl-android').href = REL + 'llemonAI-Image-Editor-1.0.1-android.apk';
+  document.getElementById('dl-mac').href = REL + 'llemonAI-Image-Editor-1.0.1-macos.dmg';
+  document.getElementById('sha-x64').textContent = '90D99ED947C1FEDCFDB80F0A64DCE584BFEFF1C4FA227EB435C6032B1C0F6AE5';
+  document.getElementById('sha-x86').textContent = '6F114F6022CA22842598A163A3C2FC243F8358F6EF9E53D60CB7645D8BA5CCE2';
+  document.getElementById('sha-android').textContent = 'D03C429B82E256955B979E24269C437B8EE84ECBBEC1125784A8D401E0867A31';
+  document.getElementById('sha-mac').textContent = 'D37647BF7ECD23ABAE9AF659F3300E34EC664852B362F7743DCDEF4D3CE721D4';
 
   // Live download counts from GitHub's public Releases API, summed across all Photo Editor releases.
   fetch('https://api.github.com/repos/llemonai/llemon-image-editor/releases?per_page=100')
