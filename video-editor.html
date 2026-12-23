@@ -34,7 +34,7 @@
   "name": "llemonAI Video Editor",
   "operatingSystem": "Windows 10, Windows 11, macOS 12 and later, Android 7.0 and later",
   "applicationCategory": "MultimediaApplication",
-  "softwareVersion": "2.0.0",
+  "softwareVersion": "2.0.1",
   "description": "Free video editor that works entirely on your own device: cut, join, resize for WhatsApp, Reels and YouTube, effects, titles, and captions from speech made offline, in Indian languages too.",
   "url": "https://llemonai.in/video-editor.html",
   "image": "https://llemonai.in/screenshots/video-editor-captions.png",
@@ -90,7 +90,7 @@
 
 <header class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow"><b>Free</b> &middot; Windows, macOS and Android &middot; version 2.0.0 &middot; nothing uploaded</p>
+    <p class="eyebrow"><b>Free</b> &middot; Windows, macOS and Android &middot; version 2.0.1 &middot; nothing uploaded</p>
     <h1>Your videos stay on your device.<br/><span class="accent">Even the captions.</span></h1>
     <p class="lead">A free video editor that cuts and joins clips, makes one video in five shapes for WhatsApp, Reels and YouTube, fits it under any file size, adds titles in any language, and turns speech into captions, in Hindi, English and more, without uploading anything.</p>
     <div class="cta-row">
@@ -201,7 +201,7 @@
       <p class="muted">Already have it? Open <b>About</b> in the app and click <b>Check for updates</b>.</p>
     </div>
     <div class="whats-new">
-      <p><strong>New in 2.0.0 (23 Dec 2026):</strong> Mac and Android apps; captions from speech, made offline, with a Best model for Indian languages; make five shapes at once; fit a file size; remove pauses; repair damaged recordings; music and voice-over; full screen preview; Help, About and Check for updates.</p>
+      <p><strong>New in 2.0.1 (23 Dec 2026):</strong> Kannada and Telugu are no longer offered for captions from the speech; titles can still be typed in any language. <strong>New in 2.0.0:</strong> Mac and Android apps; captions from speech, made offline, with a Best model for Indian languages; make five shapes at once; fit a file size; remove pauses; repair damaged recordings; music and voice-over; full screen preview; Help, About and Check for updates.</p>
     </div>
 
     <div class="dl-list">
@@ -243,7 +243,7 @@
       </details>
     </div>
 
-    <p class="fine">To check a download, run <span class="mono">certutil -hashfile llemonAI-Video-Editor-2.0.0-windows.zip SHA256</span> on Windows or <span class="mono">shasum -a 256 llemonAI-Video-Editor-2.0.0-macos.dmg</span> on a Mac, and compare it with the checksum above. The Windows app isn't signed by a public authority, so SmartScreen may show &ldquo;Windows protected your PC&rdquo;: click <b>More info</b> &rarr; <b>Run anyway</b>. On Android, allow your browser to install apps when asked; the app is signed with llemonai's own release key, so updates install over it.</p>
+    <p class="fine">To check a download, run <span class="mono">certutil -hashfile llemonAI-Video-Editor-2.0.1-windows.zip SHA256</span> on Windows or <span class="mono">shasum -a 256 llemonAI-Video-Editor-2.0.1-macos.dmg</span> on a Mac, and compare it with the checksum above. The Windows app isn't signed by a public authority, so SmartScreen may show &ldquo;Windows protected your PC&rdquo;: click <b>More info</b> &rarr; <b>Run anyway</b>. On Android, allow your browser to install apps when asked; the app is signed with llemonai's own release key, so updates install over it.</p>
   </div>
 </section>
 
@@ -275,13 +275,13 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-  var REL = 'https://github.com/llemonai/llemon-video-editor/releases/download/v2.0.0/';
-  document.getElementById('dl-win').href = REL + 'llemonAI-Video-Editor-2.0.0-windows.zip';
-  document.getElementById('dl-mac').href = REL + 'llemonAI-Video-Editor-2.0.0-macos.dmg';
-  document.getElementById('dl-android').href = REL + 'llemonAI-Video-Editor-2.0.0-android.apk';
-  document.getElementById('sha-win').textContent = 'A764E6D76D8E8D016879283F75E313F83B075551468C0CEB7069ECD260494960';
-  document.getElementById('sha-mac').textContent = '9FBEED00AEE2641F8F7E1B1B3FA4BEB27B3D84FEFE7E4360940ADA47DBE32A83';
-  document.getElementById('sha-android').textContent = '576E415C6C163B8BDA8B56237C0C4FD2603CF7DB93FD0DDACBAD12B1AD6D077F';
+  var REL = 'https://github.com/llemonai/llemon-video-editor/releases/download/v2.0.1/';
+  document.getElementById('dl-win').href = REL + 'llemonAI-Video-Editor-2.0.1-windows.zip';
+  document.getElementById('dl-mac').href = REL + 'llemonAI-Video-Editor-2.0.1-macos.dmg';
+  document.getElementById('dl-android').href = REL + 'llemonAI-Video-Editor-2.0.1-android.apk';
+  document.getElementById('sha-win').textContent = 'DB634FACB03FFBC87D4F177CA280FF4CA5AF4C25306686FEBF783644266D6108';
+  document.getElementById('sha-mac').textContent = 'E7C4CDA2D20AC8C7F75509476FB5C853C1291197AD0F7A2BE437B1642D9E7467';
+  document.getElementById('sha-android').textContent = 'A284302ADC19942C64BA527A28409FC363C364A10A365BCA7EE9F37E7F13BCFC';
 
   // Live download counts from GitHub's public Releases API, summed across all Video Editor releases.
   fetch('https://api.github.com/repos/llemonai/llemon-video-editor/releases?per_page=100')
